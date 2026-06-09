@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Hoàng Phúc - Liên hệ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ========== THANH ĐIỀU HƯỚNG ========== -->
+  <nav>
+    <a href="index.html" class="nav-logo">🌟 Hoàng Phúc</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Trang chủ</a></li>
+      <li><a href="about.html">👤 Giới thiệu</a></li>
+      <li><a href="hobbies.html">🎮 Sở thích</a></li>
+      <li><a href="achievements.html">🏆 Thành tích</a></li>
+      <li><a href="contact.html">📧 Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== NỘI DUNG CHÍNH ========== -->
+  <div class="container">
+
+    <!-- Tiêu đề trang -->
+    <div class="hero">
+      <h1>📧 Liên hệ với mình</h1>
+      <p>Bạn muốn nói gì? Hãy gửi tin nhắn cho mình nhé!</p>
+    </div>
+
+    <!-- Card: Thông tin liên hệ -->
+    <div class="card">
+      <h2>📬 Thông tin liên hệ</h2>
+      <div class="grid">
+        <div class="grid-item">
+          <div class="icon">🏫</div>
+          <h3>Trường học</h3>
+          <p>Vinschool Grand Park</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon">📍</div>
+          <h3>Địa chỉ</h3>
+          <p>TP. Thủ Đức, TP. HCM</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon">📧</div>
+          <h3>Email</h3>
+          <p>phuc122891@stu.edu.vinschool.vn</p>
+          <!-- Đây là email mẫu, không phải email thật -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Card: Form liên hệ -->
+    <div class="card">
+      <h2>✉️ Gửi tin nhắn</h2>
+      <p class="text-muted">Điền thông tin bên dưới và nhấn nút "Gửi tin nhắn"</p>
+
+      <!-- form: Biểu mẫu để người dùng nhập dữ liệu -->
+      <!-- onsubmit: Gọi hàm JavaScript khi nhấn nút submit -->
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+
+        <!-- Nhóm 1: Tên -->
+        <div class="form-group">
+          <label for="input-name">👤 Tên của bạn:</label>
+          <!-- label: Nhãn mô tả cho ô nhập liệu -->
+          <!-- for: Liên kết label với input có id tương ứng -->
+
+          <input type="text" id="input-name" placeholder="Nhập tên của bạn...">
+          <!-- input: Ô nhập liệu 1 dòng -->
+          <!-- type="text": Kiểu nhập văn bản -->
+          <!-- placeholder: Chữ gợi ý mờ bên trong ô -->
+        </div>
+
+        <!-- Nhóm 2: Email -->
+        <div class="form-group">
+          <label for="input-email">📧 Email:</label>
+          <input type="email" id="input-email" placeholder="Nhập email của bạn...">
+          <!-- type="email": Tự kiểm tra định dạng email -->
+        </div>
+
+        <!-- Nhóm 3: Tin nhắn -->
+        <div class="form-group">
+          <label for="input-message">💬 Tin nhắn:</label>
+          <textarea id="input-message" placeholder="Viết tin nhắn của bạn ở đây..."></textarea>
+          <!-- textarea: Ô nhập nhiều dòng (khác với input chỉ 1 dòng) -->
+        </div>
+
+        <!-- Nút gửi -->
+        <button type="submit" class="btn">📤 Gửi tin nhắn</button>
+        <!-- button type="submit": Nút gửi form -->
+
+        <button type="reset" class="btn btn-secondary" style="margin-left: 10px;">🔄 Xóa nội dung</button>
+        <!-- button type="reset": Nút xóa tất cả nội dung trong form -->
+      </form>
+    </div>
+
+    <!-- Card: Lưu ý -->
+    <div class="card">
+      <h2>📝 Lưu ý</h2>
+      <p>
+        Đây là trang web <strong>demo</strong> dùng để học HTML, CSS và JavaScript.
+        Form liên hệ phía trên chỉ là <strong>mẫu thử</strong>,
+        tin nhắn sẽ <em>không được gửi đi thật</em> mà chỉ hiển thị
+        thông báo trên trình duyệt.
+      </p>
+      <p>
+        Tuy nhiên, bạn có thể nhấn <strong>F12</strong> để mở
+        <em>Developer Tools</em> (công cụ phát triển) và xem tin nhắn
+        được in ra trong tab <strong>Console</strong>. Hãy thử nhé! 😊
+      </p>
+      <p class="text-muted mt-20">
+        💡 <strong>Mẹo:</strong> Developer Tools (F12) là công cụ rất hữu ích
+        để học về HTML, CSS và JavaScript. Bạn có thể xem và sửa code
+        trực tiếp trên trình duyệt!
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== CHÂN TRANG ========== -->
+  <footer>
+    <p>© 2024 Nguyễn Hoàng Phúc | Làm bằng ❤️ với HTML, CSS và JavaScript</p>
+    <p>
+      <a href="index.html">Trang chủ</a> |
+      <a href="about.html">Giới thiệu</a> |
+      <a href="contact.html">Liên hệ</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

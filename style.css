@@ -1,0 +1,529 @@
+/* ===================================================
+   STYLE.CSS - File CSS dùng chung cho tất cả các trang
+   =================================================== */
+
+/* --- PHẦN 1: RESET & CÀI ĐẶT CƠ BẢN --- */
+/* Reset: Xóa margin và padding mặc định của trình duyệt */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Giúp tính kích thước dễ hơn */
+}
+
+/* Font chữ cho toàn bộ trang */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f0f4f8; /* Màu nền xám nhạt */
+  color: #333333; /* Màu chữ tối */
+  line-height: 1.6; /* Khoảng cách giữa các dòng */
+}
+
+
+/* --- PHẦN 2: THANH ĐIỀU HƯỚNG (NAVIGATION) --- */
+/* Thanh menu nằm trên cùng */
+nav {
+  background-color: #2c3e50; /* Màu nền xanh đậm */
+  padding: 15px 20px;
+  display: flex; /* Sắp xếp các phần tử theo hàng ngang */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  justify-content: space-between; /* Đẩy logo và menu ra 2 bên */
+  position: sticky; /* Thanh menu dính ở trên khi cuộn */
+  top: 0;
+  z-index: 100; /* Hiển thị trên các phần tử khác */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Đổ bóng nhẹ */
+}
+
+/* Tên/logo trên thanh menu */
+.nav-logo {
+  color: #f39c12; /* Màu vàng cam */
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none; /* Bỏ gạch chân */
+}
+
+/* Danh sách menu */
+.nav-links {
+  list-style: none; /* Bỏ dấu chấm đầu dòng */
+  display: flex; /* Sắp xếp ngang */
+  gap: 5px; /* Khoảng cách giữa các mục */
+}
+
+/* Mỗi liên kết trong menu */
+.nav-links a {
+  color: #ecf0f1; /* Màu chữ trắng nhạt */
+  text-decoration: none; /* Bỏ gạch chân */
+  padding: 8px 16px;
+  border-radius: 6px; /* Bo góc */
+  transition: background-color 0.3s; /* Hiệu ứng chuyển màu mượt */
+  font-size: 15px;
+}
+
+/* Khi rê chuột vào liên kết */
+.nav-links a:hover {
+  background-color: #f39c12; /* Đổi nền thành vàng cam */
+  color: #2c3e50; /* Đổi chữ thành xanh đậm */
+}
+
+/* Liên kết đang được chọn (trang hiện tại) */
+.nav-links a.active {
+  background-color: #f39c12;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+
+/* --- PHẦN 3: NỘI DUNG CHÍNH --- */
+/* Vùng chứa nội dung chính */
+.container {
+  max-width: 900px; /* Chiều rộng tối đa */
+  margin: 30px auto; /* Căn giữa trang */
+  padding: 0 20px;
+}
+
+/* Phần hero (banner lớn ở trang chủ) */
+.hero {
+  background: linear-gradient(135deg, #2c3e50, #3498db); /* Nền chuyển màu */
+  color: white;
+  text-align: center;
+  padding: 60px 30px;
+  border-radius: 16px; /* Bo góc */
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9; /* Hơi mờ một chút */
+}
+
+/* Avatar (ảnh đại diện) */
+.avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 40%; /* Hình tròn */
+  border: 4px solid #f39c12; /* Viền vàng cam */
+  margin-bottom: 15px;
+  object-fit: cover; /* Ảnh không bị méo */
+  object-position: center top;
+  background-color: #3498db; /* Màu nền khi chưa có ảnh */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: white;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* --- PHẦN 4: THẺ NỘI DUNG (CARD) --- */
+/* Mỗi khối nội dung có nền trắng */
+.card {
+  background-color: white;
+  border-radius: 12px; /* Bo góc */
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
+  transition: transform 0.2s; /* Hiệu ứng khi hover */
+}
+
+/* Khi rê chuột vào card */
+.card:hover {
+  transform: translateY(-3px); /* Nổi lên một chút */
+}
+
+/* Tiêu đề trong card */
+.card h2 {
+  color: #2c3e50;
+  font-size: 24px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #f39c12; /* Gạch vàng bên dưới */
+}
+
+.card h3 {
+  color: #34495e;
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+/* Đoạn văn trong card */
+.card p {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+
+/* --- PHẦN 5: DANH SÁCH --- */
+/* Danh sách không có dấu chấm */
+.list-clean {
+  list-style: none;
+  padding: 0;
+}
+
+/* Mỗi mục trong danh sách */
+.list-clean li {
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  background-color: #f8f9fa; /* Nền xám rất nhạt */
+  border-radius: 8px;
+  border-left: 4px solid #3498db; /* Viền xanh bên trái */
+  font-size: 16px;
+}
+
+/* Icon emoji trước mỗi mục */
+.list-clean li::before {
+  margin-right: 8px;
+}
+
+
+/* --- PHẦN 6: LƯỚI ẢNH (GRID) --- */
+/* Lưới hiển thị nhiều ô */
+.grid {
+  display: grid; /* Dùng CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Tự chia cột */
+  gap: 20px; /* Khoảng cách giữa các ô */
+  margin-top: 15px;
+}
+
+/* Mỗi ô trong lưới */
+.grid-item {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid #e9ecef;
+}
+
+.grid-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-color: #3498db;
+}
+
+/* Icon lớn trong grid */
+.grid-item .icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.grid-item h3 {
+  color: #2c3e50;
+  margin-bottom: 5px;
+  margin-top: 0;
+}
+
+.grid-item p {
+  color: #666;
+  font-size: 14px;
+}
+
+
+/* --- PHẦN 7: BẢNG THÔNG TIN --- */
+table {
+  width: 100%;
+  border-collapse: collapse; /* Gộp viền */
+  margin-top: 15px;
+}
+
+table th, table td {
+  padding: 12px 15px;
+  text-align: left; /* Căn trái */
+  border-bottom: 1px solid #eee; /* Viền dưới mỏng */
+}
+
+table th {
+  background-color: #2c3e50;
+  color: white;
+  font-weight: bold;
+}
+
+table tr:nth-child(even) {
+  background-color: #f8f9fa; /* Tô màu xen kẽ hàng */
+}
+
+table tr:hover {
+  background-color: #eaf2f8; /* Highlight khi rê chuột */
+}
+
+
+/* --- PHẦN 8: FORM LIÊN HỆ --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Nhãn (label) */
+.form-group label {
+  display: block; /* Xuống dòng */
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Ô nhập liệu */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit; /* Dùng font giống body */
+  transition: border-color 0.3s;
+}
+
+/* Khi click vào ô nhập liệu */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #3498db; /* Viền xanh */
+  outline: none; /* Bỏ viền mặc định */
+}
+
+/* Ô nhập nhiều dòng */
+.form-group textarea {
+  height: 120px;
+  resize: vertical; /* Chỉ kéo dọc */
+}
+
+
+/* --- PHẦN 9: NÚT BẤM (BUTTON) --- */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #3498db; /* Nền xanh */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer; /* Con trỏ hình bàn tay */
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+  background-color: #2980b9; /* Xanh đậm hơn */
+  transform: translateY(-2px); /* Nổi lên */
+}
+
+.btn:active {
+  transform: translateY(0); /* Trở về khi nhấn */
+}
+
+/* Nút phụ (secondary) */
+.btn-secondary {
+  background-color: #f39c12;
+}
+
+.btn-secondary:hover {
+  background-color: #e67e22;
+}
+
+
+/* --- PHẦN 10: CHÂN TRANG (FOOTER) --- */
+footer {
+  background-color: #2c3e50;
+  color: #bdc3c7;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+footer a {
+  color: #f39c12;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* --- PHẦN 11: TIỆN ÍCH (UTILITIES) --- */
+/* Căn giữa văn bản */
+.text-center {
+  text-align: center;
+}
+
+/* Khoảng cách trên */
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* Chữ nhỏ, mờ */
+.text-muted {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Highlight text */
+.highlight {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+/* Badge (nhãn nhỏ) */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background-color: #3498db;
+  color: white;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 3px;
+}
+
+.badge-green {
+  background-color: #27ae60;
+}
+
+.badge-orange {
+  background-color: #f39c12;
+}
+
+.badge-purple {
+  background-color: #9b59b6;
+}
+
+
+/* --- PHẦN 12: HIỆU ỨNG HIỆN DẦN (ANIMATION) --- */
+/* Hiệu ứng mờ dần khi trang tải */
+@keyframes fadeIn {
+  from {
+    opacity: 0;        /* Bắt đầu: trong suốt */
+    transform: translateY(20px); /* Bắt đầu: dịch xuống */
+  }
+  to {
+    opacity: 1;        /* Kết thúc: hiện rõ */
+    transform: translateY(0);    /* Kết thúc: vị trí gốc */
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out; /* Chạy hiệu ứng trong 0.6 giây */
+}
+
+
+/* --- PHẦN 12B: CSS CHO LIGHTBOX / MODAL CHÀO MỪNG --- */
+/* Lớp phủ mờ toàn màn hình */
+.lightbox-overlay {
+  display: none; /* Mặc định là ẩn đi */
+  position: fixed; /* Nằm cố định trên cùng màn hình */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Nền đen mờ 60% */
+  z-index: 1000; /* Nằm trên tất cả các phần tử khác */
+  justify-content: center; /* Căn giữa chiều ngang */
+  align-items: center; /* Căn giữa chiều dọc */
+}
+
+/* Khi muốn hiện lightbox (dùng class này trong JS) */
+.lightbox-overlay.show {
+  display: flex; /* Hiện lên dạng flexbox để căn giữa nội dung */
+}
+
+/* Hộp thoại nội dung ở giữa */
+.lightbox-content {
+  background-color: white;
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng mở ra nảy nhẹ */
+}
+
+/* Hiệu ứng zoom nảy nhẹ cho hộp thoại */
+@keyframes popIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Nút X đóng ở góc trên bên phải */
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lightbox-close:hover {
+  color: #e74c3c; /* Chuyển màu đỏ khi rê chuột vào */
+}
+
+
+/* --- PHẦN 12C: CSS CHO LỜI CHÀO KHÁCH TRUY CẬP --- */
+/* Lời chào khách truy cập thiết kế dạng kính mờ (glassmorphism) */
+.visitor-greeting {
+  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  background-color: rgba(255, 255, 255, 0.15);
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.visitor-greeting span {
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #f39c12;
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.visitor-greeting span:hover {
+  opacity: 0.8;
+  color: #f1c40f;
+}
+
+
+/* --- PHẦN 13: RESPONSIVE (TƯƠNG THÍCH ĐIỆN THOẠI) --- */
+
+/* Khi màn hình nhỏ hơn 600px (điện thoại) */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column; /* Menu xếp dọc */
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap; /* Xuống dòng khi không đủ chỗ */
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 26px; /* Chữ nhỏ hơn */
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .container {
+    padding: 0 15px;
+  }
+}

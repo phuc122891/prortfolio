@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Hoàng Phúc - Thành tích</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ========== THANH ĐIỀU HƯỚNG ========== -->
+  <nav>
+    <a href="index.html" class="nav-logo">🌟 Hoàng Phúc</a>
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Trang chủ</a></li>
+      <li><a href="about.html">👤 Giới thiệu</a></li>
+      <li><a href="hobbies.html">🎮 Sở thích</a></li>
+      <li><a href="achievements.html">🏆 Thành tích</a></li>
+      <li><a href="contact.html">📧 Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== NỘI DUNG CHÍNH ========== -->
+  <div class="container">
+
+    <!-- Tiêu đề trang -->
+    <div class="hero">
+      <h1>🏆 Thành tích & Hoạt động</h1>
+      <p>Những cột mốc đáng nhớ trong hành trình học tập</p>
+    </div>
+
+    <!-- Card: Thống kê nhanh -->
+    <div class="card">
+      <h2>📊 Thống kê</h2>
+      <div class="grid">
+        <div class="grid-item">
+          <div class="icon" style="font-size: 36px; color: #3498db;">
+            <!-- id: Định danh duy nhất cho phần tử, dùng trong JavaScript -->
+            <span id="stat-projects">0</span>
+          </div>
+          <h3>Dự án</h3>
+          <p>Đã hoàn thành</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon" style="font-size: 36px; color: #27ae60;">
+            <span id="stat-skills">0</span>
+          </div>
+          <h3>Kỹ năng</h3>
+          <p>Đã học được</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon" style="font-size: 36px; color: #f39c12;">
+            <span id="stat-lego">0</span>
+          </div>
+          <h3>Bộ Lego</h3>
+          <p>Đã hoàn thành</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card: Thành tích học tập -->
+    <div class="card">
+      <h2>🎓 Thành tích học tập</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Năm học</th>
+            <th>Thành tích</th>
+            <th>Ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2023 - 2024</td>
+            <td><span class="badge badge-green">Học sinh Giỏi</span></td>
+            <td>Đạt điểm cao môn Tin học và Toán</td>
+          </tr>
+          <tr>
+            <td>2022 - 2023</td>
+            <td><span class="badge badge-green">Học sinh Giỏi</span></td>
+            <td>Tham gia cuộc thi Tin học cấp trường</td>
+          </tr>
+          <tr>
+            <td>2021 - 2022</td>
+            <td><span class="badge badge-green">Học sinh Giỏi</span></td>
+            <td>Bắt đầu học Scratch</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Card: Dự án đã làm -->
+    <div class="card">
+      <h2>🚀 Dự án đã thực hiện</h2>
+
+      <!-- Dự án 1 -->
+      <h3>1. 🎮 Game bắt bóng - Scratch</h3>
+      <p>
+        Trò chơi đầu tiên mình tự lập trình! Người chơi điều khiển một
+        cái rổ để bắt các quả bóng rơi xuống. Trò chơi có tính điểm
+        và tăng tốc độ dần.
+      </p>
+      <p>
+        <span class="badge badge-purple">Scratch</span>
+        <span class="badge badge-orange">Game</span>
+        <span class="badge badge-green">Hoàn thành</span>
+      </p>
+
+      <!-- Đường kẻ ngang phân cách -->
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+      <!-- hr: Horizontal Rule - đường kẻ ngang -->
+
+      <!-- Dự án 2 -->
+      <h3>2. 🎬 Hoạt hình kể chuyện - Scratch</h3>
+      <p>
+        Mình đã tạo một đoạn hoạt hình kể về cuộc phiêu lưu của một
+        chú mèo trong không gian. Có hiệu ứng âm thanh và hình ảnh sinh động.
+      </p>
+      <p>
+        <span class="badge badge-purple">Scratch</span>
+        <span class="badge">Animation</span>
+        <span class="badge badge-green">Hoàn thành</span>
+      </p>
+
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+      <!-- Dự án 3 -->
+      <h3>3. 🌐 Portfolio Website - HTML/CSS/JS</h3>
+      <p>
+        Đây chính là dự án bạn đang xem! Trang web portfolio giới thiệu
+        bản thân, được xây dựng bằng HTML, CSS và JavaScript.
+        Dự án này giúp mình học về phát triển web.
+      </p>
+      <p>
+        <span class="badge">HTML</span>
+        <span class="badge badge-orange">CSS</span>
+        <span class="badge badge-purple">JavaScript</span>
+        <span class="badge badge-green">Đang làm</span>
+      </p>
+    </div>
+
+    <!-- Card: Hoạt động ngoại khóa -->
+    <div class="card">
+      <h2>🌟 Hoạt động ngoại khóa</h2>
+      <ul class="list-clean">
+        <li>🏊 Câu lạc bộ bơi lội của trường</li>
+        <li>💻 Câu lạc bộ Tin học</li>
+        <li>🎨 Tham gia các hoạt động STEM</li>
+        <li>🌱 Hoạt động tình nguyện bảo vệ môi trường</li>
+        <li>📖 Ngày hội đọc sách của trường</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== CHÂN TRANG ========== -->
+  <footer>
+    <p>© 2024 Nguyễn Hoàng Phúc | Làm bằng ❤️ với HTML, CSS và JavaScript</p>
+    <p>
+      <a href="index.html">Trang chủ</a> |
+      <a href="about.html">Giới thiệu</a> |
+      <a href="contact.html">Liên hệ</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Script riêng cho trang này: Hiệu ứng đếm số -->
+  <script>
+    // Khi trang tải xong, chạy hiệu ứng đếm số
+    document.addEventListener("DOMContentLoaded", function () {
+      // countUp(id phần tử, số mục tiêu, thời gian mili-giây)
+      countUp("stat-projects", 5, 1500);
+      countUp("stat-skills", 8, 1500);
+      countUp("stat-lego", 12, 1500);
+    });
+  </script>
+</body>
+
+</html>

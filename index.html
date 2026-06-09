@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <!-- ========== PHẦN HEAD: Thông tin trang ========== -->
+  <meta charset="UTF-8">
+  <!-- meta charset: Cho trình duyệt biết mã ký tự là UTF-8 (hỗ trợ tiếng Việt) -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- meta viewport: Giúp trang hiển thị tốt trên điện thoại -->
+
+  <title>Nguyễn Hoàng Phúc - Trang chủ</title>
+  <!-- title: Tiêu đề hiển thị trên tab trình duyệt -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- link: Kết nối file CSS bên ngoài để trang đẹp hơn -->
+</head>
+
+<body>
+  <!-- ========== THANH ĐIỀU HƯỚNG (NAVIGATION) ========== -->
+  <!-- nav: Chứa các liên kết để đi tới các trang khác -->
+  <nav>
+    <a href="index.html" class="nav-logo">🌟 Hoàng Phúc</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">🏠 Trang chủ</a></li>
+      <li><a href="about.html">👤 Giới thiệu</a></li>
+      <li><a href="hobbies.html">🎮 Sở thích</a></li>
+      <li><a href="achievements.html">🏆 Thành tích</a></li>
+      <li><a href="contact.html">📧 Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== PHẦN HERO (BANNER CHÍNH) ========== -->
+  <!-- Phần nổi bật ở đầu trang -->
+  <div class="container">
+    <div class="hero">
+      <!-- div avatar: Hiển thị emoji thay cho ảnh -->
+      <div>  <img class="avatar" src="./img/fu.jpg"> </div>
+
+      <!-- Lời chào cá nhân hóa (được điều khiển bằng JS) -->
+      <div id="visitor-greeting-box" class="visitor-greeting" style="display: none;">
+        👋 Xin chào, <span id="visitor-name" onclick="changeVisitorName()">bạn</span>!
+      </div>
+
+      <h1>Xin chào! Mình là <span class="highlight">Hoàng Phúc</span></h1>
+      <!-- h1: Tiêu đề chính, mỗi trang chỉ nên có 1 thẻ h1 -->
+
+      <p>Học sinh lớp 5 trường Vinschool Grand Park</p>
+      <p>Mình yêu thích máy tính, lập trình và xây dựng Lego! 🚀</p>
+
+      <div class="mt-20">
+        <a href="about.html" class="btn">Tìm hiểu thêm về mình →</a>
+        <!-- a: Thẻ liên kết, href chỉ đường tới trang khác -->
+      </div>
+    </div>
+
+
+    <!-- ========== CÁC CARD GIỚI THIỆU NHANH ========== -->
+    <!-- Card 1: Về bản thân -->
+    <div class="card">
+      <h2>👋 Về mình</h2>
+      <p>
+        Mình là <strong>Nguyễn Hoàng Phúc</strong>, 11 tuổi.
+        <!-- strong: In đậm chữ để nhấn mạnh -->
+        Mình đang học tại trường <strong>Vinschool Grand Park</strong>,
+        Thành phố Thủ Đức, TP. Hồ Chí Minh.
+      </p>
+      <p>
+        Mình rất đam mê công nghệ và luôn muốn tìm hiểu cách mọi thứ
+        hoạt động, từ phần mềm máy tính cho đến những mô hình vi tính phức tạp.
+      </p>
+    </div>
+
+    <!-- Card 2: Sở thích chính (dạng grid) -->
+    <div class="card">
+      <h2>⭐ Sở thích của mình</h2>
+      <div class="grid">
+        <!-- Grid: Chia thành nhiều ô bằng nhau -->
+
+        <div class="grid-item">
+          <div class="icon">💻</div>
+          <h3>Máy tính</h3>
+          <p>Khám phá phần cứng và phần mềm</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon">🧑‍💻</div>
+          <h3>Lập trình</h3>
+          <p>Học viết code để tạo ra ứng dụng</p>
+        </div>
+
+        <div class="grid-item">
+          <div class="icon">🧩</div>
+          <h3>mạch điện tử</h3>
+          <p>Xây dựng các mô hình sáng tạo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Câu nói yêu thích -->
+    <div class="card text-center">
+      <h2>món ăn yêu thích</h2>
+      <p style="font-size: 20px; font-style: italic; color: #3498db; margin-top: 10px;">
+        <!-- style: CSS viết trực tiếp trong thẻ HTML (inline style) -->
+        🍣sushi🍣
+    
+  <!-- ========== LIGHTBOX / MODAL CHÀO MỪNG ========== -->
+  <!-- div này ban đầu sẽ ẩn bằng CSS, JS sẽ kích hoạt hiển thị sau 1.5 giây -->
+  <div id="welcome-lightbox" class="lightbox-overlay">
+    <div class="lightbox-content">
+      <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+      <h2>👋 Chào mừng bạn!</h2>
+      <p>Cảm ơn bạn đã ghé thăm trang Portfolio của <strong>Nguyễn Hoàng Phúc</strong>.</p>
+      <p>Chúc bạn có một ngày học tập và làm việc thật vui vẻ! 🚀</p>
+      <button class="btn btn-secondary mt-20" onclick="closeLightbox()">Bắt đầu khám phá</button>
+    </div>
+  </div>
+
+
+
+  <!-- ========== CHÂN TRANG (FOOTER) ========== -->
+  <!-- footer: Phần cuối trang, thường chứa bản quyền -->
+  <footer>
+    <p>© 2024 Nguyễn Hoàng Phúc | Làm bằng 🤚 với HTML, CSS và JavaScript</p>
+    <p>
+      <a href="index.html">Trang chủ</a> |
+      <a href="about.html">Giới thiệu</a> |
+      <a href="contact.html">Liên hệ</a>
+    </p>
+  </footer>
+
+  <!-- Kết nối file JavaScript -->
+  <script src="script.js"></script>
+  <!-- script: Thêm JavaScript để trang web có tương tác -->
+</body>
+
+</html>
