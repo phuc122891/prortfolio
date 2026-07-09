@@ -1,529 +1,419 @@
-/* ===================================================
-   STYLE.CSS - File CSS dùng chung cho tất cả các trang
-   =================================================== */
+:root {
+  --bg: #07111f;
+  --bg-soft: #10213a;
+  --card: rgba(12, 24, 44, 0.95);
+  --text: #f4f7ff;
+  --muted: #9fb0d0;
+  --primary: #4fd1c5;
+  --secondary: #7c6cff;
+  --accent: #ff8a5b;
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
 
-/* --- PHẦN 1: RESET & CÀI ĐẶT CƠ BẢN --- */
-/* Reset: Xóa margin và padding mặc định của trình duyệt */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box; /* Giúp tính kích thước dễ hơn */
+  box-sizing: border-box;
 }
 
-/* Font chữ cho toàn bộ trang */
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background-color: #f0f4f8; /* Màu nền xám nhạt */
-  color: #333333; /* Màu chữ tối */
-  line-height: 1.6; /* Khoảng cách giữa các dòng */
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+  background: linear-gradient(135deg, var(--bg), var(--bg-soft));
+  color: var(--text);
+  min-height: 100vh;
 }
 
-
-/* --- PHẦN 2: THANH ĐIỀU HƯỚNG (NAVIGATION) --- */
-/* Thanh menu nằm trên cùng */
-nav {
-  background-color: #2c3e50; /* Màu nền xanh đậm */
-  padding: 15px 20px;
-  display: flex; /* Sắp xếp các phần tử theo hàng ngang */
-  align-items: center; /* Căn giữa theo chiều dọc */
-  justify-content: space-between; /* Đẩy logo và menu ra 2 bên */
-  position: sticky; /* Thanh menu dính ở trên khi cuộn */
-  top: 0;
-  z-index: 100; /* Hiển thị trên các phần tử khác */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Đổ bóng nhẹ */
-}
-
-/* Tên/logo trên thanh menu */
-.nav-logo {
-  color: #f39c12; /* Màu vàng cam */
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none; /* Bỏ gạch chân */
-}
-
-/* Danh sách menu */
-.nav-links {
-  list-style: none; /* Bỏ dấu chấm đầu dòng */
-  display: flex; /* Sắp xếp ngang */
-  gap: 5px; /* Khoảng cách giữa các mục */
-}
-
-/* Mỗi liên kết trong menu */
-.nav-links a {
-  color: #ecf0f1; /* Màu chữ trắng nhạt */
-  text-decoration: none; /* Bỏ gạch chân */
-  padding: 8px 16px;
-  border-radius: 6px; /* Bo góc */
-  transition: background-color 0.3s; /* Hiệu ứng chuyển màu mượt */
-  font-size: 15px;
-}
-
-/* Khi rê chuột vào liên kết */
-.nav-links a:hover {
-  background-color: #f39c12; /* Đổi nền thành vàng cam */
-  color: #2c3e50; /* Đổi chữ thành xanh đậm */
-}
-
-/* Liên kết đang được chọn (trang hiện tại) */
-.nav-links a.active {
-  background-color: #f39c12;
-  color: #2c3e50;
-  font-weight: bold;
-}
-
-
-/* --- PHẦN 3: NỘI DUNG CHÍNH --- */
-/* Vùng chứa nội dung chính */
-.container {
-  max-width: 900px; /* Chiều rộng tối đa */
-  margin: 30px auto; /* Căn giữa trang */
-  padding: 0 20px;
-}
-
-/* Phần hero (banner lớn ở trang chủ) */
-.hero {
-  background: linear-gradient(135deg, #2c3e50, #3498db); /* Nền chuyển màu */
-  color: white;
-  text-align: center;
-  padding: 60px 30px;
-  border-radius: 16px; /* Bo góc */
-  margin-bottom: 30px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  font-size: 18px;
-  opacity: 0.9; /* Hơi mờ một chút */
-}
-
-/* Avatar (ảnh đại diện) */
-.avatar {
-  width: 150px;
-  height: 150px;
-  border-radius: 40%; /* Hình tròn */
-  border: 4px solid #f39c12; /* Viền vàng cam */
-  margin-bottom: 15px;
-  object-fit: cover; /* Ảnh không bị méo */
-  object-position: center top;
-  background-color: #3498db; /* Màu nền khi chưa có ảnh */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 60px;
-  color: white;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-
-/* --- PHẦN 4: THẺ NỘI DUNG (CARD) --- */
-/* Mỗi khối nội dung có nền trắng */
-.card {
-  background-color: white;
-  border-radius: 12px; /* Bo góc */
-  padding: 30px;
-  margin-bottom: 25px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
-  transition: transform 0.2s; /* Hiệu ứng khi hover */
-}
-
-/* Khi rê chuột vào card */
-.card:hover {
-  transform: translateY(-3px); /* Nổi lên một chút */
-}
-
-/* Tiêu đề trong card */
-.card h2 {
-  color: #2c3e50;
-  font-size: 24px;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #f39c12; /* Gạch vàng bên dưới */
-}
-
-.card h3 {
-  color: #34495e;
-  margin-bottom: 8px;
-  margin-top: 15px;
-}
-
-/* Đoạn văn trong card */
-.card p {
-  margin-bottom: 10px;
-  color: #555;
-}
-
-
-/* --- PHẦN 5: DANH SÁCH --- */
-/* Danh sách không có dấu chấm */
-.list-clean {
-  list-style: none;
-  padding: 0;
-}
-
-/* Mỗi mục trong danh sách */
-.list-clean li {
-  padding: 10px 15px;
-  margin-bottom: 8px;
-  background-color: #f8f9fa; /* Nền xám rất nhạt */
-  border-radius: 8px;
-  border-left: 4px solid #3498db; /* Viền xanh bên trái */
-  font-size: 16px;
-}
-
-/* Icon emoji trước mỗi mục */
-.list-clean li::before {
-  margin-right: 8px;
-}
-
-
-/* --- PHẦN 6: LƯỚI ẢNH (GRID) --- */
-/* Lưới hiển thị nhiều ô */
-.grid {
-  display: grid; /* Dùng CSS Grid */
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Tự chia cột */
-  gap: 20px; /* Khoảng cách giữa các ô */
-  margin-top: 15px;
-}
-
-/* Mỗi ô trong lưới */
-.grid-item {
-  background-color: #f8f9fa;
-  border-radius: 12px;
-  padding: 25px;
-  text-align: center;
-  transition: transform 0.2s, box-shadow 0.2s;
-  border: 2px solid #e9ecef;
-}
-
-.grid-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  border-color: #3498db;
-}
-
-/* Icon lớn trong grid */
-.grid-item .icon {
-  font-size: 48px;
-  margin-bottom: 10px;
-}
-
-.grid-item h3 {
-  color: #2c3e50;
-  margin-bottom: 5px;
-  margin-top: 0;
-}
-
-.grid-item p {
-  color: #666;
-  font-size: 14px;
-}
-
-
-/* --- PHẦN 7: BẢNG THÔNG TIN --- */
-table {
-  width: 100%;
-  border-collapse: collapse; /* Gộp viền */
-  margin-top: 15px;
-}
-
-table th, table td {
-  padding: 12px 15px;
-  text-align: left; /* Căn trái */
-  border-bottom: 1px solid #eee; /* Viền dưới mỏng */
-}
-
-table th {
-  background-color: #2c3e50;
-  color: white;
-  font-weight: bold;
-}
-
-table tr:nth-child(even) {
-  background-color: #f8f9fa; /* Tô màu xen kẽ hàng */
-}
-
-table tr:hover {
-  background-color: #eaf2f8; /* Highlight khi rê chuột */
-}
-
-
-/* --- PHẦN 8: FORM LIÊN HỆ --- */
-.form-group {
-  margin-bottom: 20px;
-}
-
-/* Nhãn (label) */
-.form-group label {
-  display: block; /* Xuống dòng */
-  margin-bottom: 5px;
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-/* Ô nhập liệu */
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
-  font-family: inherit; /* Dùng font giống body */
-  transition: border-color 0.3s;
-}
-
-/* Khi click vào ô nhập liệu */
-.form-group input:focus,
-.form-group textarea:focus {
-  border-color: #3498db; /* Viền xanh */
-  outline: none; /* Bỏ viền mặc định */
-}
-
-/* Ô nhập nhiều dòng */
-.form-group textarea {
-  height: 120px;
-  resize: vertical; /* Chỉ kéo dọc */
-}
-
-
-/* --- PHẦN 9: NÚT BẤM (BUTTON) --- */
-.btn {
-  display: inline-block;
-  padding: 12px 30px;
-  background-color: #3498db; /* Nền xanh */
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer; /* Con trỏ hình bàn tay */
-  transition: background-color 0.3s, transform 0.2s;
-}
-
-.btn:hover {
-  background-color: #2980b9; /* Xanh đậm hơn */
-  transform: translateY(-2px); /* Nổi lên */
-}
-
-.btn:active {
-  transform: translateY(0); /* Trở về khi nhấn */
-}
-
-/* Nút phụ (secondary) */
-.btn-secondary {
-  background-color: #f39c12;
-}
-
-.btn-secondary:hover {
-  background-color: #e67e22;
-}
-
-
-/* --- PHẦN 10: CHÂN TRANG (FOOTER) --- */
-footer {
-  background-color: #2c3e50;
-  color: #bdc3c7;
-  text-align: center;
-  padding: 20px;
-  margin-top: 40px;
-  font-size: 14px;
-}
-
-footer a {
-  color: #f39c12;
+a {
+  color: inherit;
   text-decoration: none;
 }
 
-footer a:hover {
-  text-decoration: underline;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(7, 17, 31, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
 
-/* --- PHẦN 11: TIỆN ÍCH (UTILITIES) --- */
-/* Căn giữa văn bản */
+.nav-logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(79, 209, 197, 0.16);
+  color: var(--primary);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero,
+.hero-1,
+.hero-2 {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(79, 209, 197, 0.16), rgba(124, 108, 255, 0.16));
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero h1,
+.hero-1 h1,
+.hero-2 h1 {
+  font-size: clamp(2rem, 3.3vw, 2.9rem);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.hero-subtitle,
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.highlight {
+  color: var(--primary);
+}
+
+.visitor-greeting {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(79, 209, 197, 0.28);
+  color: #e9feff;
+  margin-bottom: 4px;
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar {
+  width: min(290px, 100%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 4px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 24px rgba(79, 209, 197, 0.22);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(79, 209, 197, 0.26);
+}
+
+.btn-secondary {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  transition: transform 0.2s ease;
+}
+
+.grid-item:hover {
+  transform: translateY(-3px);
+}
+
+.icon {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  margin: 5px 7px 0 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e1e7ff;
+  font-size: 0.85rem;
+}
+
+.badge-green {
+  background: rgba(46, 204, 126, 0.18);
+  color: #7ef0af;
+}
+
+.badge-purple {
+  background: rgba(124, 108, 255, 0.18);
+  color: #c3b7ff;
+}
+
+.badge-orange {
+  background: rgba(255, 138, 91, 0.2);
+  color: #ffe0ca;
+}
+
+.list-clean {
+  padding-left: 0;
+  list-style: none;
+}
+
+.list-clean li {
+  padding: 6px 0;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: #dce7ff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+form {
+  margin-top: 12px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
 .text-center {
   text-align: center;
 }
 
-/* Khoảng cách trên */
+.text-muted {
+  color: var(--muted);
+}
+
 .mt-20 {
   margin-top: 20px;
 }
 
-/* Chữ nhỏ, mờ */
-.text-muted {
-  color: #888;
-  font-size: 14px;
-}
-
-/* Highlight text */
-.highlight {
-  color: #f39c12;
-  font-weight: bold;
-}
-
-/* Badge (nhãn nhỏ) */
-.badge {
-  display: inline-block;
-  padding: 4px 12px;
-  background-color: #3498db;
-  color: white;
-  border-radius: 20px;
-  font-size: 13px;
-  margin: 3px;
-}
-
-.badge-green {
-  background-color: #27ae60;
-}
-
-.badge-orange {
-  background-color: #f39c12;
-}
-
-.badge-purple {
-  background-color: #9b59b6;
-}
-
-
-/* --- PHẦN 12: HIỆU ỨNG HIỆN DẦN (ANIMATION) --- */
-/* Hiệu ứng mờ dần khi trang tải */
-@keyframes fadeIn {
-  from {
-    opacity: 0;        /* Bắt đầu: trong suốt */
-    transform: translateY(20px); /* Bắt đầu: dịch xuống */
-  }
-  to {
-    opacity: 1;        /* Kết thúc: hiện rõ */
-    transform: translateY(0);    /* Kết thúc: vị trí gốc */
-  }
-}
-
-.fade-in {
-  animation: fadeIn 0.6s ease-out; /* Chạy hiệu ứng trong 0.6 giây */
-}
-
-
-/* --- PHẦN 12B: CSS CHO LIGHTBOX / MODAL CHÀO MỪNG --- */
-/* Lớp phủ mờ toàn màn hình */
-.lightbox-overlay {
-  display: none; /* Mặc định là ẩn đi */
-  position: fixed; /* Nằm cố định trên cùng màn hình */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6); /* Nền đen mờ 60% */
-  z-index: 1000; /* Nằm trên tất cả các phần tử khác */
-  justify-content: center; /* Căn giữa chiều ngang */
-  align-items: center; /* Căn giữa chiều dọc */
-}
-
-/* Khi muốn hiện lightbox (dùng class này trong JS) */
-.lightbox-overlay.show {
-  display: flex; /* Hiện lên dạng flexbox để căn giữa nội dung */
-}
-
-/* Hộp thoại nội dung ở giữa */
-.lightbox-content {
-  background-color: white;
-  padding: 40px;
-  border-radius: 16px;
-  max-width: 450px;
-  width: 90%;
+footer {
+  padding: 0 24px 40px;
   text-align: center;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--primary);
+}
+
+.food-wheel-card {
+  width: min(320px, 100%);
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.food-result {
+  min-height: 220px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: rgba(79, 209, 197, 0.08);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.food-status {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 200;
+}
+
+.lightbox-overlay.show {
+  display: flex;
+}
+
+.lightbox-content {
   position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Hiệu ứng mở ra nảy nhẹ */
+  max-width: 480px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 
-/* Hiệu ứng zoom nảy nhẹ cho hộp thoại */
-@keyframes popIn {
-  from {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-/* Nút X đóng ở góc trên bên phải */
 .lightbox-close {
   position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 28px;
-  font-weight: bold;
-  color: #aaa;
+  top: 10px;
+  right: 14px;
   cursor: pointer;
-  transition: color 0.2s;
+  font-size: 1.4rem;
 }
 
-.lightbox-close:hover {
-  color: #e74c3c; /* Chuyển màu đỏ khi rê chuột vào */
+@media (max-width: 900px) {
+  .hero,
+  .hero-1,
+  .hero-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-
-/* --- PHẦN 12C: CSS CHO LỜI CHÀO KHÁCH TRUY CẬP --- */
-/* Lời chào khách truy cập thiết kế dạng kính mờ (glassmorphism) */
-.visitor-greeting {
-  font-size: 18px;
-  margin-top: 10px;
-  margin-bottom: 20px;
-  background-color: rgba(255, 255, 255, 0.15);
-  display: inline-block;
-  padding: 8px 20px;
-  border-radius: 30px;
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  animation: fadeIn 0.8s ease-out;
-}
-
-.visitor-greeting span {
-  font-weight: bold;
-  text-decoration: underline;
-  cursor: pointer;
-  color: #f39c12;
-  transition: color 0.2s, opacity 0.2s;
-}
-
-.visitor-greeting span:hover {
-  opacity: 0.8;
-  color: #f1c40f;
-}
-
-
-/* --- PHẦN 13: RESPONSIVE (TƯƠNG THÍCH ĐIỆN THOẠI) --- */
-
-/* Khi màn hình nhỏ hơn 600px (điện thoại) */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   nav {
-    flex-direction: column; /* Menu xếp dọc */
+    flex-direction: column;
     gap: 10px;
   }
 
   .nav-links {
-    flex-wrap: wrap; /* Xuống dòng khi không đủ chỗ */
     justify-content: center;
   }
 
-  .hero h1 {
-    font-size: 26px; /* Chữ nhỏ hơn */
-  }
-
-  .hero {
-    padding: 40px 20px;
-  }
-
   .container {
-    padding: 0 15px;
+    padding: 16px;
+  }
+
+  .hero,
+  .hero-1,
+  .hero-2,
+  .card {
+    padding: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
   }
 }

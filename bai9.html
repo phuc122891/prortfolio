@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Vòng Quay Món Ăn Hôm Nay</title>
+    <meta name="description" content="Ứng dụng web chọn món ăn ngẫu nhiên — Bấm nút để máy tính chọn bữa ăn cho bạn!">
+    <style>
+        /* === THIẾT LẬP CHUNG === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* === TIÊU ĐỀ === */
+        .tieu-de {
+            font-size: 32px;
+            color: #ffd700;
+            margin-bottom: 5px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .tieu-de-phu {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        /* === VÒNG QUAY === */
+        #ket-qua {
+            font-size: 36px;
+            color: #ffffff;
+            transition: all 0.1s ease;
+            width: 280px;
+            height: 280px;
+            margin: 10px auto;
+            border-radius: 50%;
+            border: 4px solid #ff6600;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.3);
+            word-break: break-word;
+        }
+
+        /* === NÚT BẤM === */
+        #nut-bam {
+            font-size: 22px;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, #ff6600, #ff3366);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 102, 0, 0.4);
+        }
+
+        #nut-bam:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(255, 102, 0, 0.6);
+        }
+
+        #nut-bam:active {
+            transform: scale(0.95);
+        }
+
+        /* === HƯỚNG DẪN === */
+        .huong-dan {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .huong-dan p {
+            color: #888;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        /* === CHÂN TRANG === */
+        footer {
+            margin-top: 40px;
+            color: #555;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 class="tieu-de">🍽️ Vòng Quay Món Ăn Hôm Nay</h2>
+    <p class="tieu-de-phu">Không biết ăn gì? Để máy tính chọn giúp bạn!</p>
+
+    <!-- Vòng quay hiển thị kết quả -->
+    <div id="ket-qua">Hôm nay ăn gì? 🤔</div>
+
+    <!-- Nút bấm quay -->
+    <button id="nut-bam">🎰 Quay ngay!</button>
+
+    <!-- Hướng dẫn -->
+    <div class="huong-dan">
+        <p>📌 <strong style="color:#aaa;">Hướng dẫn:</strong></p>
+        <p>Bấm nút "Quay ngay!" để chọn ngẫu nhiên một món ăn cho bữa hôm nay!</p>
+    </div>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>🎨 Được tạo bởi <strong>NHP</strong></p>
+        <p>📅 2026 • JavaScript</p>
+    </footer>
+
+    <script>
+        // === BỘ NÃO CỦA TRANG WEB ===
+
+        const nutBam = document.getElementById('nut-bam');
+        const ketQua = document.getElementById('ket-qua');
+
+        // Danh sách món ăn
+        let danhSachMonAn = [
+            "Pizza 🍕", "Gà Rán 🍗", "Mì Ý 🍝",
+            "Phở Bò 🍜", "Sushi 🍣", "Bánh Mì 🥖",
+            "Trà Sữa 🧋", "Kem Dâu 🍦", "Cơm Tấm 🍚"
+        ];
+
+        // Danh sách màu rực rỡ
+        let danhSachMau = [
+            "#e74c3c", "#e67e22", "#f1c40f",
+            "#2ecc71", "#3498db", "#9b59b6",
+            "#e91e63", "#00bcd4", "#ff5722"
+        ];
+
+        // Biến kiểm soát
+        let dangQuay = false;
+
+        nutBam.addEventListener('click', function() {
+            if (dangQuay) return;
+            dangQuay = true;
+
+            // Đổi trạng thái nút
+            nutBam.innerText = "⏳ Đang quay...";
+            nutBam.style.opacity = "0.6";
+
+            // GIAI ĐOẠN 1: Quay nháy liên tục 2.5 giây
+            let boHenGio = setInterval(function() {
+                let viTri = Math.floor(Math.random() * danhSachMonAn.length);
+                ketQua.innerText = danhSachMonAn[viTri];
+
+                let mauChu = danhSachMau[Math.floor(Math.random() * danhSachMau.length)];
+                ketQua.style.color = mauChu;
+                ketQua.style.borderColor = mauChu;
+                ketQua.style.boxShadow = "0 0 30px " + mauChu + "66";
+            }, 80);
+
+            // GIAI ĐOẠN 2: Sau 2.5 giây, dừng lại
+            setTimeout(function() {
+                clearInterval(boHenGio);
+
+                let ketQuaCuoi = Math.floor(Math.random() * danhSachMonAn.length);
+                let monAn = danhSachMonAn[ketQuaCuoi];
+                let mau = danhSachMau[ketQuaCuoi];
+
+                ketQua.innerText = "🎉 " + monAn + " 🎉";
+                ketQua.style.color = mau;
+                ketQua.style.borderColor = mau;
+                ketQua.style.boxShadow = "0 0 50px " + mau + "88";
+                ketQua.style.fontSize = "36px";
+
+                nutBam.innerText = "🎰 Quay lại!";
+                nutBam.style.opacity = "1";
+                dangQuay = false;
+            }, 2500);
+        });
+    </script>
+
+</body>
+</html>

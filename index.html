@@ -26,6 +26,7 @@
       <li><a href="about.html">👤 Giới thiệu</a></li>
       <li><a href="hobbies.html">🎮 Sở thích</a></li>
       <li><a href="achievements.html">🏆 Thành tích</a></li>
+      <li><a href="choose-food.html">🍽️ Chọn món ăn</a></li>
       <li><a href="contact.html">📧 Liên hệ</a></li>
     </ul>
   </nav>
@@ -34,23 +35,26 @@
   <!-- Phần nổi bật ở đầu trang -->
   <div class="container">
     <div class="hero">
-      <!-- div avatar: Hiển thị emoji thay cho ảnh -->
-      <div>  <img class="avatar" src="./img/fu.jpg"> </div>
+      <div class="hero-copy">
+        <!-- Lời chào cá nhân hóa (được điều khiển bằng JS) -->
+        <div id="visitor-greeting-box" class="visitor-greeting" style="display: none;">
+          👋 Xin chào, <span id="visitor-name" onclick="changeVisitorName()">bạn</span>!
+        </div>
 
-      <!-- Lời chào cá nhân hóa (được điều khiển bằng JS) -->
-      <div id="visitor-greeting-box" class="visitor-greeting" style="display: none;">
-        👋 Xin chào, <span id="visitor-name" onclick="changeVisitorName()">bạn</span>!
+        <h1>Xin chào! Mình là <span class="highlight">Hoàng Phúc</span></h1>
+        <!-- h1: Tiêu đề chính, mỗi trang chỉ nên có 1 thẻ h1 -->
+
+        <p class="hero-subtitle">Học sinh lớp 5 trường Vinschool Grand Park</p>
+        <p class="hero-subtitle">Mình yêu thích máy tính, lập trình và xây dựng Lego! 🚀</p>
+
+        <div class="mt-20">
+          <a href="about.html" class="btn">Tìm hiểu thêm về mình →</a>
+          <!-- a: Thẻ liên kết, href chỉ đường tới trang khác -->
+        </div>
       </div>
 
-      <h1>Xin chào! Mình là <span class="highlight">Hoàng Phúc</span></h1>
-      <!-- h1: Tiêu đề chính, mỗi trang chỉ nên có 1 thẻ h1 -->
-
-      <p>Học sinh lớp 5 trường Vinschool Grand Park</p>
-      <p>Mình yêu thích máy tính, lập trình và xây dựng Lego! 🚀</p>
-
-      <div class="mt-20">
-        <a href="about.html" class="btn">Tìm hiểu thêm về mình →</a>
-        <!-- a: Thẻ liên kết, href chỉ đường tới trang khác -->
+      <div class="hero-media">
+        <img class="avatar" src="./img/fu.jpg" alt="Ảnh Hoàng Phúc">
       </div>
     </div>
 
@@ -102,7 +106,9 @@
       <h2>món ăn yêu thích</h2>
       <p style="font-size: 20px; font-style: italic; color: #3498db; margin-top: 10px;">
         <!-- style: CSS viết trực tiếp trong thẻ HTML (inline style) -->
-        🍣sushi🍣
+        🍣sushi 🍣</p>
+</div>
+
     
   <!-- ========== LIGHTBOX / MODAL CHÀO MỪNG ========== -->
   <!-- div này ban đầu sẽ ẩn bằng CSS, JS sẽ kích hoạt hiển thị sau 1.5 giây -->
