@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Rắn Săn Mồi</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e1e2f, #0f0f1a);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+  }
+  h1 {
+    margin: 10px 0;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: #7CFC98;
+    text-shadow: 0 0 10px rgba(124,252,152,0.5);
+  }
+  #info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+  #info span {
+    color: #FFD86B;
+    font-weight: bold;
+  }
+  canvas {
+    background: #12121e;
+    border: 3px solid #7CFC98;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(124,252,152,0.3);
+  }
+  #msg {
+    margin-top: 12px;
+    font-size: 16px;
+    color: #ccc;
+    text-align: center;
+    min-height: 24px;
+  }
+  #restartBtn {
+    margin-top: 10px;
+    padding: 10px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #7CFC98;
+    color: #12121e;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+  }
+  #restartBtn:hover { background: #6be588; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, 50px);
+    grid-template-rows: repeat(2, 50px);
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .controls button {
+    background: #2a2a3d;
+    border: 1px solid #444;
+    color: #fff;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .controls button:active { background: #7CFC98; color: #12121e; }
+  #up { grid-column: 2; grid-row: 1; }
+  #left { grid-column: 1; grid-row: 2; }
+  #down { grid-column: 2; grid-row: 2; }
+  #right { grid-column: 3; grid-row: 2; }
+</style>
+</head>
+<body>
+  <nav aria-label="Điều hướng" style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:8px;padding:10px;background:rgba(15,15,26,.9);font-size:14px;">
+    <a href="index.html" style="color:#fff;text-decoration:none;">Trang chủ</a>
+    <a href="aaa.html" style="color:#7CFC98;text-decoration:none;">🐍 Rắn săn mồi</a>
+    <a href="sss.html" style="color:#fff;text-decoration:none;">⛏️ Miecrat</a>
+  </nav>
+  <h1>🐍 RẮN SĂN MỒI</h1>
+  <div id="info">
+    <div>Điểm: <span id="score">0</span></div>
+    <div>Kỷ lục: <span id="best">0</span></div>
+    <div>Tăng tốc: <span id="accel">0</span> mm/giờ 🐌</div>
+  </div>
+  <canvas id="game" width="400" height="400"></canvas>
+  <div id="msg">Dùng phím mũi tên hoặc WASD để điều khiển. Nhấn Space để tạm dừng.</div>
+  <button id="restartBtn">Chơi lại</button>
+
+  <div class="controls">
+    <button id="up">↑</button>
+    <button id="left">←</button>
+    <button id="down">↓</button>
+    <button id="right">→</button>
+  </div>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const box = 20;
+const cols = canvas.width / box;
+const rows = canvas.height / box;
+
+let snake, direction, nextDirection, food, score, best, gameOver, paused, speed, loopId;
+
+// === Cơ chế "tăng tốc" theo yêu cầu: +2mm/giờ, cứ mỗi 5 giây lại cộng thêm ===
+// 2 mm/giờ ≈ 0.00000055 mm/giây → quy đổi ra "tốc độ game" thì gần như bằng 0.
+// Nói cách khác: về mặt kỹ thuật rắn CÓ tăng tốc, nhưng phải chờ... rất rất lâu mới thấy khác biệt 😄
+let accelerationMmPerHour = 0;
+const MM_PER_HOUR_INCREMENT = 2;
+let accelInterval;
+function startTrollAcceleration() {
+  if (accelInterval) clearInterval(accelInterval);
+  accelInterval = setInterval(() => {
+    if (gameOver) return;
+    accelerationMmPerHour += MM_PER_HOUR_INCREMENT;
+    document.getElementById('accel').textContent = accelerationMmPerHour;
+    // Quy đổi ra thay đổi tốc độ khung hình: 1mm/h là con số siêu nhỏ nên nhân hệ số cực nhỏ
+    speed -= accelerationMmPerHour * 0.0000001;
+    if (speed < 40) speed = 40; // vẫn giữ giới hạn để game không vỡ trận sau... vài thế kỷ
+  }, 5000);
+}
+
+best = parseInt(localStorage.getItem('snakeBest') || '0');
+document.getElementById('best').textContent = best;
+
+function randInt(max) { return Math.floor(Math.random() * max); }
+
+function placeFood() {
+  let pos;
+  do {
+    pos = { x: randInt(cols), y: randInt(rows) };
+  } while (snake.some(s => s.x === pos.x && s.y === pos.y));
+  return pos;
+}
+
+function init() {
+  snake = [
+    { x: 8, y: 10 },
+    { x: 7, y: 10 },
+    { x: 6, y: 10 }
+  ];
+  direction = { x: 1, y: 0 };
+  nextDirection = { x: 1, y: 0 };
+  food = placeFood();
+  score = 0;
+  gameOver = false;
+  paused = false;
+  speed = 220;
+  document.getElementById('score').textContent = score;
+  document.getElementById('msg').textContent = 'Dùng phím mũi tên hoặc WASD để điều khiển. Nhấn Space để tạm dừng.';
+  document.getElementById('restartBtn').style.display = 'none';
+  accelerationMmPerHour = 0;
+  if (loopId) clearTimeout(loopId);
+  startTrollAcceleration();
+  loop();
+}
+
+function loop() {
+  if (gameOver) return;
+  if (!paused) update();
+  draw();
+  loopId = setTimeout(loop, speed);
+}
+
+function update() {
+  direction = nextDirection;
+  const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+
+  // Va chạm tường
+  if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows) {
+    return endGame();
+  }
+  // Va chạm thân
+  if (snake.some(s => s.x === head.x && s.y === head.y)) {
+    return endGame();
+  }
+
+  snake.unshift(head);
+
+  if (head.x === food.x && head.y === food.y) {
+    score++;
+    document.getElementById('score').textContent = score;
+    food = placeFood();
+    if (speed > 110) speed -= 2;
+    // Càng ăn nhiều bóng, mỗi lần ăn tiếp theo rắn càng dài thêm nhiều đốt hơn
+    const extraGrowth = Math.floor(score / 3); // ăn được 3, 6, 9... bóng thì dài thêm 1, 2, 3... đốt
+    for (let i = 0; i < extraGrowth; i++) {
+      snake.push({ ...snake[snake.length - 1] });
+    }
+  } else {
+    snake.pop();
+  }
+}
+
+function endGame() {
+  gameOver = true;
+  if (score > best) {
+    best = score;
+    localStorage.setItem('snakeBest', best);
+    document.getElementById('best').textContent = best;
+  }
+  document.getElementById('msg').textContent = '💀 Thua rồi! Điểm của bạn: ' + score;
+  document.getElementById('restartBtn').style.display = 'inline-block';
+}
+
+function draw() {
+  ctx.fillStyle = '#12121e';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Vẽ lưới nhẹ
+  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  for (let i = 0; i <= cols; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * box, 0);
+    ctx.lineTo(i * box, canvas.height);
+    ctx.stroke();
+  }
+
+  // Thức ăn
+  ctx.fillStyle = '#FF6B6B';
+  ctx.beginPath();
+  ctx.arc(food.x * box + box/2, food.y * box + box/2, box/2 - 3, 0, Math.PI*2);
+  ctx.fill();
+
+  // Rắn
+  snake.forEach((s, i) => {
+    ctx.fillStyle = i === 0 ? '#7CFC98' : '#4CAF6E';
+    ctx.fillRect(s.x * box + 1, s.y * box + 1, box - 2, box - 2);
+  });
+
+  if (paused && !gameOver) {
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#FFD86B';
+    ctx.font = 'bold 24px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('TẠM DỪNG', canvas.width/2, canvas.height/2);
+  }
+}
+
+function setDir(x, y) {
+  // Không cho quay ngược 180 độ
+  if (direction.x === -x && direction.y === -y) return;
+  nextDirection = { x, y };
+}
+
+document.addEventListener('keydown', e => {
+  switch (e.key) {
+    case 'ArrowUp': case 'w': case 'W': setDir(0, -1); break;
+    case 'ArrowDown': case 's': case 'S': setDir(0, 1); break;
+    case 'ArrowLeft': case 'a': case 'A': setDir(-1, 0); break;
+    case 'ArrowRight': case 'd': case 'D': setDir(1, 0); break;
+    case ' ': if (!gameOver) paused = !paused; break;
+  }
+});
+
+document.getElementById('up').onclick = () => setDir(0, -1);
+document.getElementById('down').onclick = () => setDir(0, 1);
+document.getElementById('left').onclick = () => setDir(-1, 0);
+document.getElementById('right').onclick = () => setDir(1, 0);
+document.getElementById('restartBtn').onclick = init;
+
+init();
+</script>
+</body>
+</html>
