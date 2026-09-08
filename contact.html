@@ -73,7 +73,7 @@
           <!-- label: Nhãn mô tả cho ô nhập liệu -->
           <!-- for: Liên kết label với input có id tương ứng -->
 
-          <input type="text" id="input-name" placeholder="Nhập tên của bạn...">
+          <input type="text" id="input-name" name="from_name" placeholder="Nhập tên của bạn..." required>
           <!-- input: Ô nhập liệu 1 dòng -->
           <!-- type="text": Kiểu nhập văn bản -->
           <!-- placeholder: Chữ gợi ý mờ bên trong ô -->
@@ -82,14 +82,14 @@
         <!-- Nhóm 2: Email -->
         <div class="form-group">
           <label for="input-email">📧 Email:</label>
-          <input type="email" id="input-email" placeholder="Nhập email của bạn...">
+          <input type="email" id="input-email" name="reply_to" placeholder="Nhập email của bạn..." required>
           <!-- type="email": Tự kiểm tra định dạng email -->
         </div>
 
         <!-- Nhóm 3: Tin nhắn -->
         <div class="form-group">
           <label for="input-message">💬 Tin nhắn:</label>
-          <textarea id="input-message" placeholder="Viết tin nhắn của bạn ở đây..."></textarea>
+          <textarea id="input-message" name="message" placeholder="Viết tin nhắn của bạn ở đây..." required></textarea>
           <!-- textarea: Ô nhập nhiều dòng (khác với input chỉ 1 dòng) -->
         </div>
 
@@ -99,6 +99,8 @@
 
         <button type="reset" class="btn btn-secondary" style="margin-left: 10px;">🔄 Xóa nội dung</button>
         <!-- button type="reset": Nút xóa tất cả nội dung trong form -->
+
+        <p id="contact-status" class="text-muted" role="status" aria-live="polite"></p>
       </form>
     </div>
 
@@ -106,15 +108,11 @@
     <div class="card">
       <h2>📝 Lưu ý</h2>
       <p>
-        Đây là trang web <strong>demo</strong> dùng để học HTML, CSS và JavaScript.
-        Form liên hệ phía trên chỉ là <strong>mẫu thử</strong>,
-        tin nhắn sẽ <em>không được gửi đi thật</em> mà chỉ hiển thị
-        thông báo trên trình duyệt.
+        Form liên hệ phía trên sử dụng EmailJS để gửi tin nhắn trực tiếp đến email
+        đã cấu hình trong EmailJS.
       </p>
       <p>
-        Tuy nhiên, bạn có thể nhấn <strong>F12</strong> để mở
-        <em>Developer Tools</em> (công cụ phát triển) và xem tin nhắn
-        được in ra trong tab <strong>Console</strong>. Hãy thử nhé! 😊
+        Nếu gửi không thành công, hãy kiểm tra lại cấu hình EmailJS và kết nối mạng.
       </p>
       <p class="text-muted mt-20">
         💡 <strong>Mẹo:</strong> Developer Tools (F12) là công cụ rất hữu ích
@@ -134,6 +132,7 @@
     </p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="script.js"></script>
 </body>
 

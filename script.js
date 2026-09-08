@@ -27,15 +27,51 @@ function closeLightbox() {
   }
 }
 
+const EMAILJS_PUBLIC_KEY = 'GVNAO4GJBUa2TkLGv';
+const EMAILJS_SERVICE_ID = 'service_zo5wus3';
+const EMAILJS_TEMPLATE_ID = 'template_8t89lh3';
+
 function handleSubmit(event) {
   event.preventDefault();
 
-  const name = document.getElementById('input-name')?.value.trim() || 'bạn';
-  const email = document.getElementById('input-email')?.value.trim() || '(không nhập)';
-  const message = document.getElementById('input-message')?.value.trim() || '(không nhập)';
+  const form = event.target;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = document.getElementById('contact-status');
+  const name = document.getElementById('input-name')?.value.trim() || '';
+  const email = document.getElementById('input-email')?.value.trim() || '';
+  const message = document.getElementById('input-message')?.value.trim() || '';
 
-  console.log('Tin nhắn mới:', { name, email, message });
-  alert(`Cảm ơn ${name}! Tin nhắn của bạn đã được ghi nhận.`);
+  if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY' || EMAILJS_TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+    status.textContent = 'Bạn cần điền Public Key và Template ID của EmailJS trong script.js.';
+    return;
+  }
+
+  if (!window.emailjs) {
+    status.textContent = 'Không tải được EmailJS. Hãy kiểm tra kết nối mạng rồi thử lại.';
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = '⏳ Đang gửi...';
+  status.textContent = '';
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    from_name: name,
+    reply_to: email,
+    message
+  }, EMAILJS_PUBLIC_KEY)
+    .then(() => {
+      status.textContent = `Cảm ơn ${name}! Tin nhắn đã được gửi thành công.`;
+      form.reset();
+    })
+    .catch((error) => {
+      console.error('EmailJS error:', error);
+      status.textContent = 'Gửi tin nhắn thất bại. Hãy kiểm tra lại cấu hình EmailJS.';
+    })
+    .finally(() => {
+      submitButton.disabled = false;
+      submitButton.textContent = '📤 Gửi tin nhắn';
+    });
 }
 
 function countUp(elementId, target, duration) {
